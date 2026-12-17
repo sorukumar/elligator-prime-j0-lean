@@ -1,0 +1,12 @@
+.lake/
+*.olean
+*.ilean
+*.trace
+*.c
+*.o
+*.a
+*.so
+*.dylib
+.DS_Store
+__pycache__/
+scripts/*.pkl

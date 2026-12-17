@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ElligatorPrimeJ0.four_branch_principle_and_inversion",
+    "ElligatorPrimeJ0.elligator_prime_case1_irreducible",
+    "ElligatorPrimeJ0.elligator_prime_case2_reducible",
+    "ElligatorPrimeJ0.j0_universal_mobius_nogo",
+    "ElligatorPrimeJ0.j0_sharp_2torsion_boundary_and_deg2_witness",
+    "ElligatorPrimeJ0.j1728_4mobius_nogo_and_6mobius_separation",
+    "ElligatorPrimeJ0.universal_cm_3isogeny_j0",
+    "ElligatorPrimeJ0.universal_odd_isogeny_transport_bijection",
+    "ElligatorPrimeJ0.secp256k1_pallas_vesta_bls12381_encodings"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

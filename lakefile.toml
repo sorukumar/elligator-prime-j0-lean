@@ -1,0 +1,26 @@
+name = "elligator_prime_j0"
+defaultTargets = ["Challenge", "Solution", "ElligatorPrimeJ0"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ElligatorPrimeJ0"
+globs = ["ElligatorPrimeJ0.+"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution"]

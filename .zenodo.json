@@ -1,0 +1,27 @@
+{
+  "title": "Elligator Prime and Resolution of the j = 0 Prime-Order Gap (Lean 4 Formalization)",
+  "description": "Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving nine theorems on injective elliptic-curve encodings without torsion assumptions in relation to Fadavi and Jao (IACR ePrint 2026/3058). Of the nine compared theorems, three formalize the characteristic p > 3 short Weierstrass theorems of ePrint 2026/3058 (Theorem 6 & Proposition 7 four-branch principle and inversion; Lemmas 8–9 & Theorem 10 Case I irreducible cubic; Lemmas 11–12 & Theorem 13 Case II nonzero rational root) and six are original theorems resolving and classifying the two Open rows of Table 2: (4) universal Möbius no-go at j = 0 for every finite number of Möbius branches whenever -b is a non-cube; (5) sharp iff non-affine Möbius stabilization boundary at j = 0 together with a 7-branch degree-<= 2 rational odd-parity witness over F_7 for y^2 = x^3 + 2; (6) j = 1728 no-go for all m <= 4 Möbius branches when -a is nonsquare and -1 is square, separated by a 6-branch Möbius witness over F_5 for y^2 = x^3 + 2x; (7) closed-form CM 3-isogeny ψ : E_{0,b} -> E' with j(E') = -12288000 and dual ψ̂ over any field of characteristic not in {2, 3, 5, 11, 23}, proving curve preservation, exact kernels, group homomorphism laws, and ψ̂ ∘ ψ = [3], ψ ∘ ψ̂ = [3]; (8) universal odd-degree isogeny transport preserving injectivity, explicit inversion, and image cardinality; and (9) kernel-checked arithmetic for secp256k1, Pallas, Vesta, and BLS12-381 (distinguishing Nat.Coprime 11 blsR from 11 | blsH and proving (-16)^((p-1)/3) != 1 mod p), together with certified j = 0 encodings on secp256k1, Pallas, and Vesta conditional on primality of p and #E(F_p) = r.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Kumar, Saurabh",
+      "orcid": "0009-0004-7944-3492"
+    }
+  ],
+  "keywords": [
+    "Elligator Prime",
+    "Elliptic Curve Cryptography",
+    "Injective Encodings",
+    "Hash to Curve",
+    "j-invariant 0",
+    "j-invariant 1728",
+    "Vélu Isogenies",
+    "secp256k1",
+    "Pallas and Vesta",
+    "BLS12-381",
+    "Lean 4",
+    "Formal Verification",
+    "Mathlib"
+  ]
+}

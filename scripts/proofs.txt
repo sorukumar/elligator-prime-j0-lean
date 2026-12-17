@@ -1,0 +1,9 @@
+1|have _ := hK2; have _ := hK3; have _ := hσ\n  exact four_branch_proof a b sgn hsgn T σ hσT hσσ XA XB hXA hXB hg hpar
+2|exact case1_proof hK ha hirr
+3|exact case2_proof hK hdisc hr0 hr
+4|have _ := hK2\n  exact nogo_finset (three_ne_zero_of_ringChar hK3) hcube α β γ δ hdet Finset.univ c R h
+5|exact ⟨fun hK2 hK3 b hb => stab_iff_cube (three_ne_zero_of_ringChar hK3) hb, witness_F7⟩
+6|exact ⟨fun {K} [Field K] hK2 a ha hna hneg1 {m} hm α β γ δ hΔ c R h => nogo_j1728 hK2 ha hna hneg1 hm α β γ δ hΔ c R h, witness_F5⟩
+7|exact iso7_proof hK hb hx0
+8|have _ := hcop\n  exact transport_proof hG' hG φ φh h1 h2 hinv
+9|obtain ⟨a1, a2, a3, a4⟩ := curve_arith\n  exact ⟨a1, a2, a3, a4, fun h => secp_cert h, fun h => pallas_cert h, fun h => vesta_cert h⟩
