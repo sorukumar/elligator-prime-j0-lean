@@ -11,13 +11,14 @@ public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 public import Mathlib.RingTheory.AdjoinRoot
 
 /-!
-# Elligator Prime and the `j = 0` Prime-Order Gap
+# Elligator Prime Formalization and Isogeny Transport (`secp256k1`, Pallas, Vesta)
 
 Theorems 1–3 formalize Fadavi–Jao, *Elligator Prime* (IACR ePrint 2026/3058): Thm 6 & Prop 7,
-Lemmas 8–9 & Thm 10, Lemmas 11–12 & Thm 13. Theorems 4–9 are original: Möbius no-go results at
-`j = 0` and `j = 1728` with explicit witnesses, a closed-form 3-isogeny `j = 0 → j = -12288000`,
-isogeny transport, and certified `secp256k1`/Pallas/Vesta encodings (assuming `p` prime and
-`#E(𝔽_p) = r`) plus BLS12-381 arithmetic facts.
+Lemmas 8–9 & Thm 10, Lemmas 11–12 & Thm 13. Theorems 4–9 establish `K(X)` Möbius obstructions
+at `j = 0` and `j = 1728` (plus `𝔽_7`/`𝔽_5` polynomial witnesses), a generic closed-form
+3-isogeny under `x0^3 = -4 b` (extending the RFC 9380 §8.7 / Appendix E.1 secp256k1
+3-isogeny precedent), odd-degree isogeny transport, and conditional `secp256k1`/Pallas/Vesta
+encodings (assuming `p` prime and `#E(𝔽_p) = r`) plus BLS12-381 arithmetic facts.
 -/
 
 @[expose] public section
@@ -207,15 +208,15 @@ theorem elligator_prime_case2_reducible [Fintype K] [DecidableEq K] (hK : 3 < ri
       IsInvEncoding {t | IsSquare t} (epPt a b α β γ a D sgn) (epDecPt a b α β γ a D sgn) ∧
       (epPt a b α β γ a D sgn '' {t | IsSquare t}).ncard = (Fintype.card K + 1) / 2 := by
   sorry
-/-- **Theorem 4** (original). If `-b` is not a cube, no finite family of Möbius branches gives an
-odd-parity identity on `y^2 = x^3 + b`. -/
+/-- **Theorem 4.** If `-b` is not a cube, no finite family of Möbius branches gives an
+odd-parity rational-function identity in `K(X)` on `y^2 = x^3 + b`. -/
 theorem j0_universal_mobius_nogo (hK2 : ringChar K ≠ 2) (hK3 : ringChar K ≠ 3) {b : K}
     (hcube : ∀ x : K, x ^ 3 + b ≠ 0) {m : ℕ} (α β γ δ : Fin m → K)
     (hdet : ∀ i, α i * δ i - β i * γ i ≠ 0) (c : K) (R : RatFunc K)
     (h : ∏ i, (ratMob (α i) (β i) (γ i) (δ i) ^ 3 + RatFunc.C b) = RatFunc.C c * R ^ 2) :
     IsSquare c := by
   sorry
-/-- **Theorem 5** (original). (i) A non-affine Möbius map stabilises `x^3 + b` iff `-b` is a
+/-- **Theorem 5.** (i) A non-affine Möbius map stabilises `x^3 + b` iff `-b` is a
 cube. (ii) A 7-branch degree-`≤ 2` odd-parity witness on `y^2 = x^3 + 2` over `𝔽_7`. -/
 theorem j0_sharp_2torsion_boundary_and_deg2_witness :
     (∀ {K : Type*} [Field K], ringChar K ≠ 2 → ringChar K ≠ 3 → ∀ b : K, b ≠ 0 →
@@ -229,8 +230,9 @@ theorem j0_sharp_2torsion_boundary_and_deg2_witness :
       ((X ^ 2 + 2) ^ 3 + 2) = (C 6 : (ZMod 7)[X]) * (X ^ 20 + 2 * X ^ 18 + 3 * X ^ 16 +
         3 * X ^ 14 + 4 * X ^ 12 + 5 * X ^ 10 + 2 * X ^ 8 + 5 * X ^ 6 + 6 * X ^ 2) ^ 2 := by
   sorry
-/-- **Theorem 6** (original). (i) `j = 1728`: no odd-parity identity from `m ≤ 4` Möbius
-branches when `-a` is a nonsquare and `-1` a square. (ii) A 6-branch witness over `𝔽_5`. -/
+/-- **Theorem 6.** (i) `j = 1728`: no `K(X)` rational-function odd-parity identity from `m ≤ 4`
+Möbius branches when `-a` is a nonsquare and `-1` a square (pointwise constructions left open).
+(ii) One 6-branch polynomial witness over `𝔽_5` (without a controlled-fibre encoding). -/
 theorem j1728_4mobius_nogo_and_6mobius_separation :
     (∀ {K : Type*} [Field K], ringChar K ≠ 2 → ∀ a : K, a ≠ 0 → ¬ IsSquare (-a) →
       IsSquare (-1 : K) → ∀ {m : ℕ}, m ≤ 4 → ∀ α β γ δ : Fin m → K,
@@ -245,7 +247,7 @@ theorem j1728_4mobius_nogo_and_6mobius_separation :
       ((X + 2) * (X + 3) * ((X + 3) ^ 2 + 2 * (X + 2) ^ 2)) = (C 3 : (ZMod 5)[X]) *
       (X ^ 11 + 4 * X ^ 10 + 4 * X ^ 7 + 3 * X ^ 5 + X ^ 2 + 2 * X) ^ 2 := by
   sorry
-/-- **Theorem 7** (original). The closed-form CM 3-isogeny `ψ` and its dual `ψ̂`. -/
+/-- **Theorem 7.** Generic closed-form CM 3-isogeny `ψ` (`x0^3 = -4b`) and its dual `ψ̂`. -/
 theorem universal_cm_3isogeny_j0 [DecidableEq K] (hK : ringChar K ∉ ({2, 3, 5, 11, 23} : Finset ℕ))
     {b x0 : K} (hb : b ≠ 0) (hx0 : x0 ^ 3 = -4 * b) :
     let E := swc (-30 * x0 ^ 2) (253 * b)
@@ -260,7 +262,7 @@ theorem universal_cm_3isogeny_j0 [DecidableEq K] (hK : ringChar K ∉ ({2, 3, 5,
     (∀ P Q, dualPt b x0 (P + Q) = dualPt b x0 P + dualPt b x0 Q) ∧
     (∀ P, dualPt b x0 (isoPt b x0 P) = 3 • P) ∧ ∀ Q, isoPt b x0 (dualPt b x0 Q) = 3 • Q := by
   sorry
-/-- **Theorem 8** (original). Isogeny transport of injective, explicitly invertible encodings. -/
+/-- **Theorem 8.** Isogeny transport of injective, explicitly invertible encodings. -/
 theorem universal_odd_isogeny_transport_bijection {G' G S : Type*} [AddCommGroup G']
     [AddCommGroup G] [Finite G'] [Finite G] {N d dinv : ℕ} (hG' : Nat.card G' = N)
     (hG : Nat.card G = N) (φ : G' →+ G) (φh : G →+ G') (h1 : ∀ x, φh (φ x) = d • x)
@@ -269,8 +271,8 @@ theorem universal_odd_isogeny_transport_bijection {G' G S : Type*} [AddCommGroup
     ∀ (T : Set S) (ι' : S → G') (dec' : G' → Option S), IsInvEncoding T ι' dec' →
       IsInvEncoding T (φ ∘ ι') (fun y => dec' (φh (dinv • y))) ∧ ((φ ∘ ι') '' T).ncard = T.ncard := by
   sorry
-/-- **Theorem 9** (original). Arithmetic of `secp256k1`, Pallas, Vesta, BLS12-381, and certified
-`j = 0` encodings (conditional on `p` prime and `#E(𝔽_p) = r`, which are not proved here). -/
+/-- **Theorem 9.** Arithmetic of `secp256k1`, Pallas, Vesta, BLS12-381, and conditional
+certified `j = 0` encodings on `secp256k1`, Pallas, and Vesta (assuming `p` prime and `#E(𝔽_p) = r`). -/
 theorem secp256k1_pallas_vesta_bls12381_encodings :
     (Nat.Coprime 3 secpR ∧ secpX0 ^ 3 % secpP = secpP - 28 ∧ (secpA + 30 * secpX0 ^ 2) % secpP = 0 ∧
       253 * 7 = 1771 ∧ (secpP - 7) ^ ((secpP - 1) / 3) % secpP ≠ 1 ∧ 23 < secpP) ∧

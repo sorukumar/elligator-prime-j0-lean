@@ -2,85 +2,72 @@
 version: "v0.4"
 
 project:
-  name: "Elligator Prime and Resolution of the j = 0 Prime-Order Gap"
+  name: "Elligator Prime Formalization and Isogeny Transport for secp256k1, Pallas, and Vesta"
   description: >-
     Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving nine
     theorems on injective elliptic-curve encodings without torsion assumptions,
     in relation to Fadavi and Jao, "Elligator Prime: Injective Encodings to
-    Elliptic Curves Without Torsion Assumptions" (IACR ePrint 2026/3058).
-    Of the nine compared theorems, three formalize the characteristic p > 3
-    theorems of ePrint 2026/3058 (Theorems 1–3) and six are original theorems
-    (Theorems 4–9) analyzing and resolving the two open cases in Table 2 of
-    ePrint 2026/3058 (j = 0 with -b non-cube, and j = 1728 with -a nonsquare
-    and -1 square).
+    Elliptic Curves Without Torsion Assumptions" (IACR ePrint 2026/3058),
+    and RFC 9380. Because this mixed submission formalizes Theorems 1-3 from
+    ePrint 2026/3058 alongside Theorems 4-9, the registry origin is
+    source-based.
     Formalizations of IACR ePrint 2026/3058 (3 theorems):
     (1) `ElligatorPrimeJ0.four_branch_principle_and_inversion`: formalizes
     Theorem 6 and Proposition 7 of ePrint 2026/3058, proving that four
     injective branches paired by a fixed-point-free involution with odd
-    Legendre product yield a uniform 2:1 encoding onto y^2 = x^3 + a x + b
-    with exact fibres {t, σ t}, injective on any orbit transversal B, with
-    exact left-inverse sign-bit + branch-inverse decoder.
+    Legendre product yield an encoding that is two-to-one onto its image on
+    the curve (outputs satisfy y^2 = x^3 + a x + b with y != 0), injective on
+    any orbit transversal B, with exact left-inverse sign-bit + branch-inverse
+    decoder;
     (2) `ElligatorPrimeJ0.elligator_prime_case1_irreducible`: formalizes
-    Lemmas 8–9 and Theorem 10 of ePrint 2026/3058 (Case I: char K > 3, a ≠ 0,
+    Lemmas 8-9 and Theorem 10 of ePrint 2026/3058 (Case I: char K > 3, a != 0,
     g(x) = x^3 + a x + b irreducible), proving existence and uniqueness up to
-    scaling of the non-affine Frobenius Möbius 3-cycle ρ permuting the roots of
-    g in K[X]/⟨g⟩, the four-branch odd-parity identity on T and {0, ∞}, and the
-    injective, explicitly invertible encoding into E(K) of exact image
-    cardinality (|K| + 1)/2.
+    scaling of the non-affine Frobenius Mobius 3-cycle rho permuting the roots
+    of g in K[X]/<g>, the four-branch odd-parity identity on T and {0, inf},
+    and the injective, explicitly invertible encoding into E(K) of exact image
+    cardinality (|K| + 1)/2;
     (3) `ElligatorPrimeJ0.elligator_prime_case2_reducible`: formalizes Lemmas
-    11–12 and Theorem 13 of ePrint 2026/3058 (Case II: char K > 3, nonsingular
-    x^3 + a x + b with a nonzero rational root r), proving that the explicit
-    non-affine Möbius involution ρ_{p,r}(x) = (-a x + r(3 r^2 + 2 a))/(3 r x + a)
-    fixes r, swaps the remaining two roots, satisfies the four-branch odd-parity
-    identity, and yields an injective, explicitly invertible encoding of exact
-    image cardinality (|K| + 1)/2 handling O, {0, ∞}, and 2-torsion orbits.
-    Original theorems (6 theorems):
+    11-12 and Theorem 13 of ePrint 2026/3058 (Case II: char K > 3, nonsingular
+    x^3 + a x + b with a nonzero rational root r), proving that rho_{p,r}
+    fixes r, swaps the remaining two roots, satisfies the four-branch
+    odd-parity identity for t outside {0, 1, D} with both pair-A cubic values
+    nonzero, and yields an injective, explicitly invertible encoding of exact
+    image cardinality (|K| + 1)/2 handling t = 1 -> O, t = 0 -> {w + D, w + 1},
+    and root inputs -> (theta, 0).
+    Additional theorems (6 theorems):
     (4) `ElligatorPrimeJ0.j0_universal_mobius_nogo`: over any field K with
-    char K ≠ 2, 3 and any b ∈ K such that ∀ x : K, x^3 + b ≠ 0 (-b not a cube),
-    proves that for every m ∈ ℕ and every m-tuple of non-constant Möbius maps
-    M_i ∈ PGL_2(K), any identity ∏_{i < m} (M_i^3 + b) = c R^2 in K(X) forces
-    IsSquare c, establishing a universal finite-branch Möbius obstruction for
-    the j = 0 open row of Table 2.
+    char K != 2, 3 and b in K such that forall x : K, x^3 + b != 0 (-b not a
+    cube), proves that for every m in N and every m-tuple of non-constant
+    Mobius maps M_i in PGL_2(K), any rational-function identity
+    prod_{i < m} (M_i^3 + b) = c R^2 in K(X) forces IsSquare c;
     (5) `ElligatorPrimeJ0.j0_sharp_2torsion_boundary_and_deg2_witness`: (i)
-    proves the sharp iff boundary that a non-affine Möbius map stabilizes
-    x^3 + b (b ≠ 0, char K ≠ 2, 3) iff -b is a cube in K; (ii) certifies an
-    explicit 7-branch degree-<= 2 rational odd-parity witness over F_7 for
-    y^2 = x^3 + 2 (-2 non-cube, 6 nonsquare), showing Theorem 4's obstruction
-    is strictly Möbius-specific.
-    (6) `ElligatorPrimeJ0.j1728_4mobius_nogo_and_6mobius_separation`:
-    classifies the j = 1728 open row of Table 2 (char K ≠ 2, a ≠ 0, -a
-    nonsquare, -1 square): (i) proves that no m <= 4 Möbius branches satisfy
-    ∏_{i < m} (M_i^3 + a M_i) = c R^2 in K(X) with non-square c, ruling out
-    any 4-branch Möbius odd-parity construction; (ii) certifies an explicit
-    6-branch Möbius odd-parity witness over F_5 for y^2 = x^3 + 2 x (c = 3
-    nonsquare), separating j = 1728 (m <= 4 obstructed, m = 6 feasible) from
-    j = 0 (all finite m obstructed).
+    proves that a non-affine Mobius map stabilizes x^3 + b (b != 0,
+    char K != 2, 3) iff -b is a cube in K; (ii) certifies a 7-branch
+    degree-<= 2 rational odd-parity polynomial witness over F_7 for
+    y^2 = x^3 + 2;
+    (6) `ElligatorPrimeJ0.j1728_4mobius_nogo_and_6mobius_separation`: for
+    j = 1728 (char K != 2, a != 0, -a nonsquare, -1 square): (i) proves a
+    four-branch obstruction under the stated rational-function identity
+    prod_{i < m} (M_i^3 + a M_i) = c R^2 in K(X) for m <= 4 (leaving
+    pointwise quadratic-character constructions open); (ii) certifies one
+    six-branch polynomial identity over F_5 for y^2 = x^3 + 2 x without a
+    controlled-fibre encoding;
     (7) `ElligatorPrimeJ0.universal_cm_3isogeny_j0`: over any field K with
-    char K ∉ {2, 3, 5, 11, 23} and b, x0 ∈ K with b ≠ 0 and x0^3 = -4 b,
-    proves E' : y^2 = x^3 - 30 x0^2 x + 253 b is nonsingular with
-    Δ(E') = -16 * 243 * b^2 ≠ 0 and j(E') = -12288000 (c_4 ≠ 0, c_6 ≠ 0), and
-    constructs the closed-form Vélu 3-isogeny ψ : E_{0,b} → E' (kernel x = x0)
-    and its dual ψ̂ : E' → E_{0,b} (kernel x = -3 x0), proving curve
-    preservation, exact kernels, group homomorphism laws on
-    WeierstrassCurve.Affine.Point, and ψ̂ ∘ ψ = [3], ψ ∘ ψ̂ = [3].
+    char K not in {2, 3, 5, 11, 23} and b != 0, x0^3 = -4 b, formally
+    verifies the generic closed-form 3-isogeny psi : E_{0,b} -> E' (extending
+    the RFC 9380 Section 8.7 / Appendix E.1 secp256k1 3-isogeny precedent) and
+    dual psi_hat with group homomorphism laws and psi_hat o psi = [3],
+    psi o psi_hat = [3];
     (8) `ElligatorPrimeJ0.universal_odd_isogeny_transport_bijection`: proves
-    that any pair of finite abelian group homomorphisms φ : G' →+ G and
-    φ̂ : G →+ G' between groups of equal cardinality N satisfying φ̂ ∘ φ = [d],
-    φ ∘ φ̂ = [d], gcd(d, N) = 1, and d * dinv ≡ 1 (mod N) makes φ bijective with
-    explicit inverse y ↦ φ̂ (dinv • y), transporting any injective explicitly
-    invertible encoding on G' to G while preserving exact image cardinality.
+    bijective transport of injective, explicitly invertible encodings along
+    dual odd-degree group homomorphisms when gcd(d, N) = 1;
     (9) `ElligatorPrimeJ0.secp256k1_pallas_vesta_bls12381_encodings`: proves
     kernel-checked arithmetic facts for secp256k1, Pallas, Vesta, and BLS12-381
-    (using fuel-bounded pmod proved equal to a^b % m and decide +kernel),
-    together with certified j = 0 injective encodings of exact image size
-    (p + 1)/2 on secp256k1, Pallas, and Vesta explicitly conditional on
-    Fact p.Prime and Nat.card (swc 0 b).Point = r (primality and point-counting
-    are not formalized). For BLS12-381 only arithmetic facts are proved,
-    distinguishing Nat.Coprime 11 blsR (bijectivity on the prime-order subgroup
-    G_1 = E[r]) from 11 ∣ blsH (non-bijectivity on the full curve E'(F_p) of
-    order h * r), and certifying (-16)^((p-1)/3) ≢ 1 (mod p) (no F_p-rational
-    3-isogeny off j = 0) and nonsingularity with A' B' ≠ 0 of the RFC 9380
-    11-isogenous curve.
+    (including Nat.Coprime 11 blsR, 11 | blsH, and (-16)^((p-1)/3) % p != 1),
+    and certifies injective j = 0 encodings (under x0^3 = -4 b) strictly for
+    secp256k1, Pallas, and Vesta conditionally on [Fact p.Prime] and
+    Nat.card (swc 0 b).Point = r (primality and point-counting are outside
+    scope; no 11-isogeny map or kernel check is formalized for BLS12-381).
   authors:
     - "Saurabh Kumar"
   responsible_maintainers:
@@ -88,58 +75,35 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Elligator Prime and Resolution of the j = 0 Prime-Order Gap (original proofs and Lean 4 formalization)"
-    authors:
-      - "Saurabh Kumar"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). First presentation
-      and machine-checked Lean 4 proof of the six original theorems in this
-      submission: Theorem 4 (universal j = 0 Möbius no-go for all finite m when
-      -b is a non-cube); Theorem 5 (sharp iff 2-torsion stabilization boundary
-      at j = 0 and 7-branch degree-<= 2 rational witness over F_7); Theorem 6
-      (j = 1728 no-go for m <= 4 Möbius branches when -a is nonsquare and -1 is
-      square, separated by a 6-branch Möbius witness over F_5); Theorem 7
-      (closed-form CM 3-isogeny ψ : E_{0,b} → E' with j(E') = -12288000, dual
-      ψ̂, group homomorphism laws, and ψ̂ ∘ ψ = [3], ψ ∘ ψ̂ = [3] over any field
-      of char ∉ {2, 3, 5, 11, 23}); Theorem 8 (universal odd-degree isogeny
-      transport of injective, explicitly invertible encodings); and Theorem 9
-      (kernel-checked arithmetic for secp256k1, Pallas, Vesta, and BLS12-381,
-      plus certified j = 0 encodings on secp256k1, Pallas, and Vesta conditional
-      on primality of p and #E(F_p) = r). Theorems 1–3 formalize prior results
-      from Fadavi and Jao (IACR ePrint 2026/3058).
-    author_endorsement: "participated"
   - title: "Elligator Prime: Injective Encodings to Elliptic Curves Without Torsion Assumptions"
     authors:
       - "Mojtaba Fadavi"
       - "David Jao"
     id: "https://eprint.iacr.org/2026/3058"
     type: "paper"
-    location: "IACR Cryptology ePrint Archive, Paper 2026/3058 (2026), Sections 3, 4, and 7; Theorem 6, Proposition 7, Lemmas 8–9, Theorem 10, Lemmas 11–12, Theorem 13, Table 2"
-    relationship: "other"
+    location: "IACR Cryptology ePrint Archive, Paper 2026/3058 (2026), Sections 3, 4, and 7; Theorem 6, Proposition 7, Lemmas 8-9, Theorem 10, Lemmas 11-12, Theorem 13, Table 2"
+    relationship: "formalizes"
     note: >-
-      Theorems 1–3 of this repository formalize the characteristic p > 3 short
-      Weierstrass results of ePrint 2026/3058: Theorem 1 formalizes Theorem 6
-      and Proposition 7 (four-branch principle and explicit sign-bit/inverse
-      decoder); Theorem 2 formalizes Lemmas 8–9 and Theorem 10 (Case I:
-      irreducible cubic, Frobenius Möbius 3-cycle, and encoding of size
-      (q + 1)/2); Theorem 3 formalizes Lemmas 11–12 and Theorem 13 (Case II:
-      nonzero rational root r, Möbius involution ρ_{p,r}, and encoding of size
-      (q + 1)/2). Characteristics 2 and 3 (Sections 5–6, Theorems 16 and 18)
-      are not formalized. Theorems 4–9 are original results resolving and
-      classifying the two Open rows in Table 2 of Section 7.
-    author_endorsement: "not-contacted"
-  - title: "Isogénies entre courbes elliptiques"
-    authors:
-      - "Jacques Vélu"
-    type: "paper"
-    location: "Comptes Rendus de l'Académie des Sciences, Série A-B, 273, 238–241 (1971)"
-    relationship: "background"
-    note: >-
-      Classical Vélu formulas for explicit separable isogenies from finite
-      kernel subgroups (background for the closed-form 3-isogeny ψ and dual ψ̂
-      constructed and proved in Theorem 7).
+      Primary source formalized in Theorems 1-3 (characteristic p > 3 short
+      Weierstrass results): Theorem 1 formalizes Theorem 6 and Proposition 7
+      (four-branch principle, two-to-one onto its image on the curve, and
+      sign-bit/branch-inverse decoder); Theorem 2 formalizes Lemmas 8-9 and
+      Theorem 10 (Case I: irreducible cubic, Frobenius Mobius 3-cycle, and
+      encoding of image size (q + 1)/2); Theorem 3 formalizes Lemmas 11-12 and
+      Theorem 13 (Case II: nonzero rational root r, Mobius involution rho_{p,r},
+      odd-parity identity on t not in {0, 1, D} with nonzero pair-A cubic
+      values, and encoding of image size (q + 1)/2 handling t = 1, t = 0, and
+      root inputs separately). Characteristics 2 and 3 (Sections 5-6, Theorems 16
+      and 18) are not formalized. Additional theorems in this submission:
+      Theorem 4 (universal K(X) Mobius no-go when -b is not a cube), Theorem 5
+      (2-torsion stabilization iff boundary and 7-branch deg <= 2 witness over
+      F_7), Theorem 6 (j = 1728 four-branch K(X) identity obstruction leaving
+      pointwise constructions open, plus one 6-branch F_5 polynomial identity),
+      Theorem 7 (generic closed-form CM 3-isogeny psi and dual psi_hat
+      formulas under x0^3 = -4b), Theorem 8 (odd-degree isogeny transport
+      bijection), and Theorem 9 (kernel-checked curve arithmetic and
+      conditional certified encodings for secp256k1, Pallas, and Vesta under
+      their primality and point-count hypotheses).
     author_endorsement: "not-contacted"
   - title: "Hashing to Elliptic Curves"
     authors:
@@ -150,12 +114,31 @@ sources:
       - "Christopher A. Wood"
     id: "doi:10.17487/RFC9380"
     type: "paper"
-    location: "IETF RFC 9380 (August 2023), Appendix E.2 (11-isogeny map for BLS12-381 G1)"
+    location: "IETF RFC 9380 (August 2023), Section 8.7 and Appendix E.1 (secp256k1 3-isogeny, B' = 1771); Appendix E.2 (BLS12-381 G1 11-isogeny)"
     relationship: "background"
     note: >-
-      Standard reference for the BLS12-381 G1 11-isogenous curve parameters
-      A', B' and cofactor h checked arithmetically in Theorem 9 (distinguishing
-      11 ∤ r from 11 ∣ h).
+      Precedent specifying both (a) the secp256k1 3-isogeny (Section 8.7 and
+      Appendix E.1) from the same auxiliary curve (with the same A' and B' = 1771)
+      back to secp256k1, and (b) the BLS12-381 G1 11-isogenous curve parameters
+      A', B' and cofactor h (Appendix E.2). Distinct from that precedent, Theorem 7
+      formally verifies the generic closed-form 3-isogeny and dual formulas
+      over arbitrary fields of char not in {2, 3, 5, 11, 23} with x0^3 = -4b,
+      Theorems 8-9 use them to transport an invertible Elligator Prime Case I
+      encoding onto secp256k1, Pallas, and Vesta, and Theorem 9 checks
+      Nat.Coprime 11 blsR, 11 | blsH, (-16)^((p-1)/3) % p != 1, and curve
+      parameters arithmetically for BLS12-381 (without checking any kernel
+      property of the 11-isogeny).
+    author_endorsement: "not-contacted"
+  - title: "Isogenies entre courbes elliptiques"
+    authors:
+      - "Jacques Velu"
+    type: "paper"
+    location: "Comptes Rendus de l'Academie des Sciences, Serie A-B, 273, 238-241 (1971)"
+    relationship: "background"
+    note: >-
+      Classical Velu formulas for explicit separable isogenies from finite
+      kernel subgroups (background for the closed-form 3-isogeny psi and dual
+      psi_hat verified in Theorem 7).
     author_endorsement: "not-contacted"
   - title: "Elligator: Elliptic-Curve Points Indistinguishable from Uniform Random Strings"
     authors:
@@ -165,12 +148,12 @@ sources:
       - "Tanja Lange"
     id: "doi:10.1145/2508859.2516734"
     type: "paper"
-    location: "ACM CCS 2013, pp. 967–980"
+    location: "ACM CCS 2013, pp. 967-980"
     relationship: "background"
     note: >-
       Introduced injective, efficiently invertible encodings (Elligator 1 and
       Elligator 2) requiring rational 2- or 4-torsion (background for Elligator
-      Prime and the j = 0 / j = 1728 coverage gaps in Theorems 1–6).
+      Prime and the j = 0 / j = 1728 coverage gaps in Theorems 1-6).
     author_endorsement: "not-contacted"
   - title: "The Arithmetic of Elliptic Curves"
     authors:
@@ -180,7 +163,7 @@ sources:
     location: "Graduate Texts in Mathematics, vol. 106, 2nd ed., Springer (2009), Chapters III and VI"
     relationship: "background"
     note: >-
-      Standard reference for Weierstrass invariants c_4, c_6, Δ, j-invariants,
+      Standard reference for Weierstrass invariants c_4, c_6, Delta, j-invariants,
       dual isogenies, and complex multiplication (background for Theorem 7).
     author_endorsement: "not-contacted"
 
@@ -202,16 +185,19 @@ classification:
 status:
   scope: >-
     Complete, sorry-free formalization of all nine compared theorems in Lean
-    4.35.0 + Mathlib: three formalizations of Fadavi–Jao (IACR ePrint
-    2026/3058, characteristic p > 3 short Weierstrass cases: Theorems 1–3) and
-    six original theorems (Theorems 4–9).
-    Not formalized: characteristic 2 and characteristic 3 curves of ePrint
-    2026/3058 (Sections 5–6, Theorems 16 and 18), constant-time implementation
-    or field-operation benchmarks, primality proofs for the 255–381-bit moduli
-    (secpP, pallasP, pallasR, blsP), point-counting proofs #E(F_p) = r for
-    secp256k1/Pallas/Vesta (taken as explicit hypotheses in Theorem 9), or
-    explicit 11-isogeny equations / encodings on BLS12-381 (only arithmetic
-    facts are proved for BLS12-381 in Theorem 9).
+    4.35.0 + Mathlib (source-based provenance): Theorems 1-3 formalize
+    Fadavi-Jao (IACR ePrint 2026/3058, characteristic p > 3 short Weierstrass
+    cases); Theorems 4-9 give K(X) Mobius obstructions, polynomial witnesses,
+    generic CM 3-isogeny verification (extending the RFC 9380 Section 8.7 /
+    Appendix E.1 secp256k1 3-isogeny precedent), isogeny transport, and
+    conditional certified encodings for secp256k1, Pallas, and Vesta (under
+    x0^3 = -4 b, [Fact p.Prime], and Nat.card (swc 0 b).Point = r) plus
+    BLS12-381 arithmetic checks.
+    Not formalized: characteristic 2 and 3 cases of ePrint 2026/3058, pointwise
+    4-branch constructions at j = 1728, a controlled-fibre encoding for the
+    6-branch F_5 identity, constant-time implementation benchmarks, primality
+    proofs for secpP/pallasP/pallasR/blsP, point-counting #E(F_p) = r, or the
+    BLS12-381 11-isogeny map / kernel properties.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -279,9 +265,9 @@ automation:
     - method: "manual"
       tool_setup: >-
         Author-led problem formulation, literature analysis of IACR ePrint
-        2026/3058, theorem specification and scoping, symbolic algebra probe
-        review, verification-pipeline design, and final technical and editorial
-        review of all declarations and documentation.
+        2026/3058 and RFC 9380, theorem specification and scoping, symbolic
+        algebra probe review, verification-pipeline design, and final technical
+        and editorial review of all declarations and documentation.
     - method: "agent"
       models:
         - "claude-opus"
@@ -289,7 +275,7 @@ automation:
       framework: "Claude Code CLI / Antigravity CLI"
       tool_setup: >-
         Author-directed Lean 4.35.0 + Mathlib proof drafting, tactic
-        exploration, SymPy Gröbner-certificate generation, and independent
+        exploration, SymPy Grobner-certificate generation, and independent
         cross-model audit, verified mechanically via `lake build`,
         `#print axioms`, and paranoid multi-kernel Comparator.
       cost:
@@ -312,48 +298,48 @@ automation:
 
 fidelity:
   divergences: >-
-    (1) Theorems 1–3 formalize the characteristic p > 3 short Weierstrass
-    theorems of Fadavi–Jao (IACR ePrint 2026/3058: Theorem 6 & Proposition 7,
-    Lemmas 8–9 & Theorem 10, Lemmas 11–12 & Theorem 13). Characteristics 2 and
-    3 (Sections 5–6, Theorems 16 and 18) and concrete constant-time
-    implementation benchmarks are not formalized.
-    (2) Theorem 1 returns affine coordinates K × K parameterized by an
-    arbitrary sign selector `sgn : K → Bool` satisfying `sgn (-y) = !sgn y` for
-    `y ≠ 0`; Theorems 2–3 lift this to Mathlib's `WeierstrassCurve.Affine.Point`
-    (`epPt` / `epDecPt`), sending `t = 1` to `O`, `t = 0` to `{0, ∞}`, and
-    (in Case II) exceptional roots of `g` to the 2-torsion point `(θ, 0)`,
-    yielding exact image cardinality `(Fintype.card K + 1) / 2` on the square
-    transversal `{t | IsSquare t}`. In Theorem 2, the Frobenius action on
-    `AdjoinRoot (gpoly a b)` is expressed in cleared-denominator form
-    `α u + β = v (γ u + η)` to avoid poles on `K[X]/⟨g⟩`.
-    (3) Theorem 1 includes `ringChar K ≠ 2`, `ringChar K ≠ 3`, and
-    `∀ t ∈ T, σ t ≠ t` in its signature (matching ePrint 2026/3058 Theorem 6),
-    Theorem 4 includes `ringChar K ≠ 2`, and Theorem 8 includes
-    `Nat.Coprime d N` (implied by `d * dinv ≡ 1 [MOD N]`); these extra
-    hypotheses are standard in the literature statements even though the
-    internal proof terms do not need to reference them explicitly.
-    (4) Theorem 4 proves the universal `j = 0` no-go for arbitrary finite
-    tuples of Möbius branches `M_i(X)` in `RatFunc K` (degree-1 rational
-    branches). Higher-degree rational reparameterizations are intentionally
-    excluded, as Theorem 5(ii) exhibits a 7-branch degree-<= 2 rational
-    odd-parity witness over F_7 for y^2 = x^3 + 2.
-    (5) Theorem 6(ii) certifies the 6-branch Möbius polynomial odd-parity
-    identity over F_5 for y^2 = x^3 + 2x (demonstrating the algebraic
-    separation between m <= 4 and m = 6 at j = 1728), rather than constructing
-    an injective 6-branch encoding with controlled fibres.
-    (6) Theorem 7 excludes `ringChar K ∈ {2, 3, 5, 11, 23}` so that both
-    `E_{0,b}` and `E'` are nonsingular with `c_4(E') ≠ 0` and `c_6(E') ≠ 0`
-    (since `Δ(E') = -2^4 * 3^5 * b^2`, `c_4(E') = 2^5 * 3^2 * 5 * x0^2`,
-    `c_6(E') = -2^5 * 3^3 * 11 * 23 * b`, `j(E') = -12288000`).
+    (1) Theorems 1-3 formalize the characteristic p > 3 short Weierstrass
+    theorems of Fadavi-Jao (IACR ePrint 2026/3058: Theorem 6 & Proposition 7,
+    Lemmas 8-9 & Theorem 10, Lemmas 11-12 & Theorem 13). In Theorem 1,
+    `fourBranchEnc` outputs points on y^2 = x^3 + ax + b with y != 0 (two-to-one
+    onto its image on the curve). Characteristics 2 and 3 (Sections 5-6,
+    Theorems 16 and 18) and concrete constant-time implementation benchmarks
+    are not formalized.
+    (2) Theorem 1 returns affine coordinates K x K parameterized by an
+    arbitrary sign selector `sgn : K -> Bool` satisfying `sgn (-y) = !sgn y` for
+    `y != 0`; Theorems 2-3 lift this to Mathlib's `WeierstrassCurve.Affine.Point`
+    (`epPt` / `epDecPt`), handling `t = 1` -> `O`, `t = 0` -> `{w + D, w + 1}`,
+    and (in Case II) pair-A roots of `g` -> `(theta, 0)`, yielding exact image
+    cardinality `(Fintype.card K + 1) / 2` on `{t | IsSquare t}`. In Theorem 3,
+    the odd-parity `fourProd = -1` identity is proved for `t` outside `{0, 1, D}`
+    where both pair-A cubic values `wg a b (epX w D t)` and `wg a b (epX w D (D / t))`
+    are nonzero (at `t = 1` or `t = D`, one `epX` argument hits `1` where the
+    rational formula has a pole).
+    (3) Theorem 1 includes `ringChar K != 2`, `ringChar K != 3`, and
+    `forall t in T, sigma t != t` in its signature, Theorem 4 includes
+    `ringChar K != 2`, and Theorem 8 includes `Nat.Coprime d N` (implied by
+    `d * dinv = 1 [MOD N]`).
+    (4) Theorem 4 proves a universal K(X) no-go for arbitrary finite tuples of
+    Mobius branches M_i(X) in `RatFunc K` when -b is not a cube. Higher-degree
+    rational branches are excluded, as Theorem 5(ii) exhibits a 7-branch
+    degree-<= 2 rational odd-parity polynomial witness over F_7.
+    (5) Theorem 6(i) rules out m <= 4 Mobius branches satisfying the stated
+    rational-function identity `prod (M_i^3 + a M_i) = c R^2` in K(X), leaving
+    open pointwise quadratic-character constructions on finite parameter sets.
+    Theorem 6(ii) certifies one 6-branch Mobius polynomial odd-parity identity
+    over F_5 for y^2 = x^3 + 2x, without constructing a controlled-fibre
+    encoding.
+    (6) Theorem 7 excludes `ringChar K in {2, 3, 5, 11, 23}` and takes
+    `x0^3 = -4 b` as an explicit transport hypothesis (which fails for some
+    prime-order j = 0 curves such as y^2 = x^3 + 3 over F_7 with 13 points).
     (7) Theorem 9 does NOT formalize primality of the 255/256-bit moduli
     (`secpP`, `pallasP`, `pallasR`, `blsP`) or point-counting identities
-    `#E(F_p) = r`; the certified encodings `J0Certified` on secp256k1, Pallas,
-    and Vesta are stated explicitly conditionally on `[Fact p.Prime]` and
-    `Nat.card (swc (0 : ZMod p) b).Point = r`. For BLS12-381, only the six
-    arithmetic conjuncts are proved (including both `Nat.Coprime 11 blsR` and
-    `11 ∣ blsH`, documenting why the RFC 9380 11-isogeny is bijective on
-    `G_1 = E[r]` but NOT on the full curve `E'(F_p)` of order `h * r`); the
-    11-isogeny equations and a concrete BLS12-381 encoding are not formalized.
+    `#E(F_p) = r`; the certified encodings `J0Certified` are proved strictly
+    for secp256k1, Pallas, and Vesta conditionally on `[Fact p.Prime]` and
+    `Nat.card (swc 0 b).Point = r`. For BLS12-381, only the six arithmetic
+    conjuncts (`Nat.Coprime 11 blsR`, `11 | blsH`, `(-16)^((p-1)/3) % p != 1`,
+    and `A', B', 4A'^3 + 27B'^2 != 0 mod blsP`) are formalized; no 11-isogeny
+    map, encoding, or kernel check on E'(F_p) is formalized.
 
 review:
   status: "agent-reviewed"
@@ -371,39 +357,39 @@ review:
 alignment:
   namespace: "ElligatorPrimeJ0"
   statements:
-    - source: "Formalizes IACR ePrint 2026/3058 Theorem 6 & Proposition 7 (Four-Branch Principle and Explicit Inversion)"
+    - source: "Formalizes IACR ePrint 2026/3058 Theorem 6 & Proposition 7 (Four-Branch Principle, Two-to-One onto Image, and Explicit Inversion)"
       lean: "ElligatorPrimeJ0.four_branch_principle_and_inversion"
       module: "Solution"
       status: "proved"
-    - source: "Formalizes IACR ePrint 2026/3058 Lemmas 8–9 & Theorem 10 (Elligator Prime Case I: Irreducible Cubic)"
+    - source: "Formalizes IACR ePrint 2026/3058 Lemmas 8-9 & Theorem 10 (Elligator Prime Case I: Irreducible Cubic)"
       lean: "ElligatorPrimeJ0.elligator_prime_case1_irreducible"
       module: "Solution"
       status: "proved"
-    - source: "Formalizes IACR ePrint 2026/3058 Lemmas 11–12 & Theorem 13 (Elligator Prime Case II: Nonzero Rational Root)"
+    - source: "Formalizes IACR ePrint 2026/3058 Lemmas 11-12 & Theorem 13 (Elligator Prime Case II: Nonzero Rational Root, Odd-Parity Domain t not in {0, 1, D})"
       lean: "ElligatorPrimeJ0.elligator_prime_case2_reducible"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 4 (Universal j = 0 Möbius No-Go for All Finite m When -b Is a Non-Cube)"
+    - source: "Theorem 4: Universal j = 0 K(X) Mobius No-Go for All Finite m When -b Is a Non-Cube"
       lean: "ElligatorPrimeJ0.j0_universal_mobius_nogo"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 5 (Sharp j = 0 Non-Affine Stabilization Boundary and 7-Branch Degree-<= 2 Witness over F_7)"
+    - source: "Theorem 5: Sharp j = 0 Non-Affine Stabilization Boundary and 7-Branch Degree-<= 2 Witness over F_7"
       lean: "ElligatorPrimeJ0.j0_sharp_2torsion_boundary_and_deg2_witness"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 6 (j = 1728 4-Branch Möbius No-Go and 6-Branch Möbius Separation Witness over F_5)"
+    - source: "Theorem 6: j = 1728 4-Branch K(X) Identity Obstruction (Pointwise Constructions Open) and 6-Branch Polynomial Witness over F_5 (No Controlled-Fibre Encoding)"
       lean: "ElligatorPrimeJ0.j1728_4mobius_nogo_and_6mobius_separation"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 7 (Universal Closed-Form CM 3-Isogeny ψ : E_{0,b} → E' with j(E') = -12288000 and Dual ψ̂)"
+    - source: "Theorem 7: Generic Closed-Form CM 3-Isogeny psi : E_{0,b} -> E' (x0^3 = -4b, Extending RFC 9380 Section 8.7 / Appendix E.1 secp256k1 Precedent) and Dual psi_hat"
       lean: "ElligatorPrimeJ0.universal_cm_3isogeny_j0"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 8 (Universal Odd-Degree Isogeny Transport Bijection for Injective, Explicitly Invertible Encodings)"
+    - source: "Theorem 8: Universal Odd-Degree Isogeny Transport Bijection for Injective, Explicitly Invertible Encodings"
       lean: "ElligatorPrimeJ0.universal_odd_isogeny_transport_bijection"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 9 (Arithmetic of secp256k1, Pallas, Vesta, BLS12-381 and Conditional Certified j = 0 Encodings)"
+    - source: "Theorem 9: Arithmetic of secp256k1, Pallas, Vesta, BLS12-381 (Including 11 | blsH) and Conditional Certified j = 0 Encodings for secp256k1, Pallas, Vesta"
       lean: "ElligatorPrimeJ0.secp256k1_pallas_vesta_bls12381_encodings"
       module: "Solution"
       status: "proved"

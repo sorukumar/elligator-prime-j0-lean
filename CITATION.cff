@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization or paper, please cite it using the metadata below."
-title: "Elligator Prime and Resolution of the j = 0 Prime-Order Gap (Lean 4 Formalization)"
+title: "Elligator Prime Formalization and Isogeny Transport for secp256k1, Pallas, and Vesta (Lean 4 Formalization)"
 type: software
 version: "v1.0.0"
 date-released: 2026-12-16
@@ -18,18 +18,19 @@ abstract: >-
   the characteristic p > 3 short Weierstrass theorems of ePrint 2026/3058
   (Theorem 6 & Proposition 7 four-branch principle and inversion; Lemmas 8–9 &
   Theorem 10 Case I irreducible cubic; Lemmas 11–12 & Theorem 13 Case II
-  nonzero rational root) and six original theorems classifying and resolving
-  the two open rows in Table 2 of ePrint 2026/3058: universal finite-branch
-  Möbius no-go at j = 0 whenever -b is a non-cube (Theorem 4); sharp iff
-  2-torsion stabilization boundary and 7-branch degree-<= 2 rational witness
-  over F_7 (Theorem 5); j = 1728 no-go for m <= 4 Möbius branches when -a is
-  nonsquare and -1 is square, separated by a 6-branch Möbius witness over F_5
-  (Theorem 6); closed-form CM 3-isogeny ψ : E_{0,b} -> E' with j(E') = -12288000
+  nonzero rational root) and six additional theorems on the two open rows of Table 2 and RFC 9380
+  isogeny transport: finite-branch K(X) Möbius no-go at j = 0 when -b is a
+  non-cube (Theorem 4); 2-torsion stabilization boundary and 7-branch
+  degree-<= 2 polynomial witness over F_7 (Theorem 5); j = 1728 obstruction for
+  m <= 4 Möbius branches under the K(X) rational-function identity (pointwise
+  constructions open) and one 6-branch F_5 polynomial identity without a
+  controlled-fibre encoding (Theorem 6); generic closed-form CM 3-isogeny
+  ψ : E_{0,b} -> E' (x0^3 = -4b, extending RFC 9380 Sec. 8.7 / App. E.1)
   and dual ψ̂ over any field of char not in {2, 3, 5, 11, 23} (Theorem 7);
   universal odd-degree isogeny transport preserving injectivity and inversion
   (Theorem 8); and kernel-checked arithmetic for secp256k1, Pallas, Vesta, and
-  BLS12-381 together with certified j = 0 encodings on secp256k1, Pallas, and
-  Vesta conditional on primality of p and #E(F_p) = r (Theorem 9).
+  BLS12-381 together with certified j = 0 encodings strictly on secp256k1, Pallas, and
+  Vesta (under x0^3 = -4b) conditional on primality of p and #E(F_p) = r (Theorem 9).
 keywords:
   - Elligator Prime
   - Elliptic Curve Cryptography
